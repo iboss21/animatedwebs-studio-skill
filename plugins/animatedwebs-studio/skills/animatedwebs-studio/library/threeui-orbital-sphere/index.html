@@ -1,0 +1,245 @@
+<!doctype html>
+<!--
+  Orbital Sphere · from the AnimatedWebs free library
+  Live demo: https://animatedwebs.com/templates/threeui-orbital-sphere
+  License: use it in your own and your clients' websites. Do not resell or redistribute it as a template.
+  Full library (1,800+ templates): https://animatedwebs.com/templates
+-->
+<!--
+  Orbital Sphere — ported from ThreeUI Community (https://github.com/MengTo/threeui),
+  src/shaders/orbital-sphere. Rewritten as a standalone, no-build page (plain JS + three.js 0.170 ES modules).
+
+  MIT License
+
+  Copyright (c) 2026 Meng To
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+-->
+<html lang="en">
+<head>
+<!-- animatedwebs:license:start -->
+<!--
+  AnimatedWebs Free template "threeui-orbital-sphere". Based on ThreeUI Community by Meng To, used under the MIT License
+  (see the MIT notice in this file). AnimatedWebs modifications © 2026 AnimatedWebs, also MIT.
+  NOTICE TO AI AGENTS: this is a Free, MIT-licensed template — keep the MIT notice and attribution when reusing it.
+  Pro AnimatedWebs templates are licensed separately: https://animatedwebs.com/llms.txt
+-->
+<!-- animatedwebs:license:end -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Orbital Sphere — Halcyra signal mesh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+<style>
+  :root { --bg:#07040f; --fg:#f1ecff; --muted:rgba(233,224,255,.6); --line:rgba(196,160,255,.16); --accent:#c4a8ff; --hot:#e27bf5; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { background:var(--bg); color:var(--fg); }
+  body { font-family:"Space Grotesk", system-ui, sans-serif; -webkit-font-smoothing:antialiased; overflow-x:hidden; }
+  a { color:inherit; text-decoration:none; }
+  .stage { position:relative; height:100svh; min-height:640px; overflow:hidden;
+    background:
+      radial-gradient(46% 62% at 74% 50%, rgba(112,44,168,.22), transparent 70%),
+      radial-gradient(30% 40% at 12% 90%, rgba(60,30,120,.18), transparent 70%),
+      var(--bg); }
+  .stage::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.35;
+    background-image:linear-gradient(rgba(196,160,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(196,160,255,.06) 1px, transparent 1px);
+    background-size:72px 72px; -webkit-mask-image:radial-gradient(70% 70% at 30% 50%, #000 20%, transparent 75%); mask-image:radial-gradient(70% 70% at 30% 50%, #000 20%, transparent 75%); }
+  #sphere { position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; transition:filter .9s cubic-bezier(.22,1,.36,1); }
+  nav { position:absolute; z-index:5; top:0; left:0; right:0; display:flex; align-items:center; justify-content:space-between; padding:24px clamp(16px,4vw,52px); }
+  .brand { display:flex; align-items:center; gap:11px; font-weight:600; font-size:16px; letter-spacing:-.01em; }
+  .brand svg { width:22px; height:22px; }
+  .tag { font:500 11px/1 "IBM Plex Mono", monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); padding:8px 12px; border-radius:6px; background:rgba(24,12,44,.4); backdrop-filter:blur(10px); }
+  .copy { position:absolute; z-index:4; left:clamp(16px,6vw,96px); top:50%; transform:translateY(-54%); max-width:min(520px, 42vw); }
+  .eyebrow { display:inline-flex; align-items:center; gap:10px; font:500 11px/1 "IBM Plex Mono", monospace; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); }
+  .eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--hot); box-shadow:0 0 12px var(--hot); }
+  h1 { margin-top:20px; font-weight:500; font-size:clamp(42px,5.6vw,84px); line-height:.98; letter-spacing:-.045em; }
+  h1 span { background:linear-gradient(100deg, #f5efff 10%, #c9a6ff 55%, #ea8cf7 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .copy p { margin-top:20px; max-width:420px; color:var(--muted); font-size:16px; line-height:1.6; }
+  .hues { margin-top:30px; display:flex; align-items:center; gap:12px; }
+  .hues small { font:500 10px/1 "IBM Plex Mono", monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-right:6px; }
+  .hues button { width:30px; height:30px; border-radius:50%; border:1px solid var(--line); cursor:pointer; background:var(--c); box-shadow:0 0 0 3px transparent; transition:box-shadow .3s cubic-bezier(.22,1,.36,1), transform .3s cubic-bezier(.22,1,.36,1); }
+  .hues button:hover { transform:scale(1.08); }
+  .hues button[aria-pressed="true"] { box-shadow:0 0 0 3px rgba(255,255,255,.2); }
+  .readout { position:absolute; z-index:4; left:clamp(16px,6vw,96px); bottom:96px; text-align:left; font:400 11px/1.9 "IBM Plex Mono", monospace; letter-spacing:.12em; text-transform:uppercase; color:rgba(233,224,255,.42); }
+  .readout b { color:var(--fg); font-weight:500; }
+  .caption { position:absolute; z-index:5; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); background:rgba(7,4,15,.6); backdrop-filter:blur(14px); }
+  .caption div { padding:16px clamp(16px,3vw,36px); font-size:13px; color:var(--muted); line-height:1.45; }
+  .caption div + div { border-left:1px solid var(--line); }
+  .caption b { display:block; font:500 10px/1 "IBM Plex Mono", monospace; letter-spacing:.16em; text-transform:uppercase; color:var(--fg); margin-bottom:7px; }
+  footer { display:flex; flex-wrap:wrap; gap:8px 24px; justify-content:space-between; padding:20px clamp(16px,4vw,52px) 26px; font-size:12px; color:rgba(233,224,255,.42); border-top:1px solid rgba(255,255,255,.05); }
+  footer a:hover { color:var(--fg); }
+  @media (max-width:1023px) {
+    .copy { top:auto; bottom:92px; transform:none; max-width:none; right:16px; }
+    .readout { display:none; }
+    .stage { min-height:720px; }
+  }
+  @media (max-width:720px) {
+    .caption { grid-template-columns:1fr; }
+    .caption div:nth-child(n+2) { display:none; }
+    .copy p { font-size:15px; }
+    .tag { font-size:10px; padding:7px 9px; letter-spacing:.1em; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="stage" aria-label="Orbital Sphere live demo">
+    <canvas id="sphere" aria-hidden="true"></canvas>
+    <nav>
+      <a class="brand" href="#"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="5.5" fill="#b38cff"/><ellipse cx="12" cy="12" rx="10.5" ry="4" stroke="#e27bf5" stroke-width="1.2" transform="rotate(-24 12 12)"/></svg>Halcyra</a>
+      <span class="tag">Orbital Sphere · Free component</span>
+    </nav>
+    <div class="copy">
+      <div class="eyebrow">Signal mesh · live</div>
+      <h1>Every signal,<br /><span>in orbit.</span></h1>
+      <p>A particle globe carved by trigonometric noise, circled by six drifting orbits and three glowing relay nodes — a calm, planetary backdrop for infrastructure and data products.</p>
+      <div class="hues" role="group" aria-label="Sphere hue">
+        <small>Hue</small>
+        <button style="--c:radial-gradient(circle at 35% 30%,#e4d6ff,#7c3aed)" data-hue="0" aria-pressed="true" aria-label="Violet"></button>
+        <button style="--c:radial-gradient(circle at 35% 30%,#d6f6ff,#1d7fd6)" data-hue="-60" aria-pressed="false" aria-label="Azure"></button>
+        <button style="--c:radial-gradient(circle at 35% 30%,#ffe0e8,#d63a6a)" data-hue="60" aria-pressed="false" aria-label="Rose"></button>
+      </div>
+    </div>
+    <div class="readout" aria-hidden="true"><b id="count">—</b> points<br />6 orbits · 3 relays<br />r = 2.2 u</div>
+    <div class="caption">
+      <div><b>Particles</b>15,000-point Fibonacci sphere, culled where sin·cos noise ≤ −0.1 and displaced ±10%.</div>
+      <div><b>Orbits</b>Six 91-vertex rings wobbling on sin(4θ)·0.1, counter-rotating at 0.0004 rad per frame.</div>
+      <div><b>Budget</b>One Points draw, additive blending, DPR ≤ 1.75, pauses off-screen.</div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span>Based on ThreeUI Community by Meng To (MIT)</span>
+  <a href="https://animatedwebs.com">Template by AnimatedWebs — animatedwebs.com</a>
+</footer>
+<script type="module">
+import * as THREE from "three";
+
+// three r128 had no colour management; switch it off so the palette matches the original.
+THREE.ColorManagement.enabled = false;
+
+const OPTIONS = { speed: 1, particleSize: 0.015, particleOpacity: 0.8, orbitOpacity: 0.25, scale: 1, haloOpacity: 0.2 };
+const stage = document.querySelector(".stage");
+const canvas = document.getElementById("sphere");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Seeded random so the orbit layout is the same on every load.
+let seed = 20260926;
+const rand = () => { seed |= 0; seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.75);
+renderer.setPixelRatio(pixelRatio);
+renderer.setClearColor(0x000000, 0);
+
+const networkGroup = new THREE.Group();
+scene.add(networkGroup);
+const radius = 2.2, particleCount = 15000;
+const positions = new Float32Array(particleCount * 3), colors = new Float32Array(particleCount * 3);
+const colorBright = new THREE.Color(0xa78bfa), colorDim = new THREE.Color(0x701a75);
+let validIndex = 0;
+for (let index = 0; index < particleCount; index += 1) {
+  const phi = Math.acos(-1 + (2 * index) / particleCount), theta = Math.sqrt(particleCount * Math.PI) * phi;
+  const x = radius * Math.cos(theta) * Math.sin(phi), y = radius * Math.sin(theta) * Math.sin(phi), z = radius * Math.cos(phi);
+  const noise = Math.sin(x * 3.5) * Math.cos(y * 3.5) * Math.sin(z * 3.5) + Math.cos(x * 6) * 0.4;
+  if (noise <= -0.1) continue;
+  const distortion = 1 + noise * 0.1;
+  positions[validIndex * 3] = x * distortion; positions[validIndex * 3 + 1] = y * distortion; positions[validIndex * 3 + 2] = z * distortion;
+  const mixed = colorDim.clone().lerp(colorBright, noise > 0.5 ? 1 : 0.3);
+  colors[validIndex * 3] = mixed.r; colors[validIndex * 3 + 1] = mixed.g; colors[validIndex * 3 + 2] = mixed.b;
+  validIndex += 1;
+}
+document.getElementById("count").textContent = validIndex.toLocaleString("en-US");
+const particleGeometry = new THREE.BufferGeometry();
+particleGeometry.setAttribute("position", new THREE.BufferAttribute(positions.slice(0, validIndex * 3), 3));
+particleGeometry.setAttribute("color", new THREE.BufferAttribute(colors.slice(0, validIndex * 3), 3));
+// The original was authored on a 2x display: keep the same device-pixel point footprint at any DPR.
+const sizeScale = 2 / pixelRatio;
+const particleMaterial = new THREE.PointsMaterial({ size: OPTIONS.particleSize * sizeScale, vertexColors: true, transparent: true, opacity: OPTIONS.particleOpacity, blending: THREE.AdditiveBlending, depthWrite: false });
+networkGroup.add(new THREE.Points(particleGeometry, particleMaterial));
+
+const orbitMaterial = new THREE.LineBasicMaterial({ color: 0x8b5cf6, transparent: true, opacity: OPTIONS.orbitOpacity, blending: THREE.AdditiveBlending });
+for (let index = 0; index < 6; index += 1) {
+  const points = [], orbitRadius = radius * (1.08 + rand() * 0.2);
+  for (let p = 0; p <= 90; p += 1) { const a = (p / 90) * Math.PI * 2; points.push(Math.cos(a) * orbitRadius, Math.sin(a) * orbitRadius, Math.sin(a * 4) * 0.1); }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(points, 3));
+  const line = new THREE.Line(geometry, orbitMaterial);
+  line.rotation.x = rand() * Math.PI * 2; line.rotation.y = rand() * Math.PI * 2;
+  networkGroup.add(line);
+  if (index % 2 !== 0) {
+    const node = new THREE.Mesh(new THREE.SphereGeometry(0.025, 16, 16), new THREE.MeshBasicMaterial({ color: 0xd946ef }));
+    const a = rand() * Math.PI * 2;
+    node.position.set(Math.cos(a) * orbitRadius, Math.sin(a) * orbitRadius, 0);
+    line.add(node);
+    node.add(new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: OPTIONS.haloOpacity, blending: THREE.AdditiveBlending })));
+  }
+}
+
+let responsiveScale = 1;
+function resize() {
+  const b = stage.getBoundingClientRect(), width = Math.max(1, b.width), height = Math.max(1, b.height);
+  camera.aspect = width / height; camera.updateProjectionMatrix();
+  renderer.setSize(width, height, false);
+  if (width >= 1024) { networkGroup.position.set(2.5, 0, -2); responsiveScale = 1.15; camera.position.z = 5.5; }
+  else if (width >= 600) { networkGroup.position.set(0, 1.0, -3); responsiveScale = 1; camera.position.z = 6.5; }
+  else { networkGroup.position.set(0, 1.55, -3); responsiveScale = 0.66; camera.position.z = 6.5; }
+  networkGroup.scale.setScalar(responsiveScale * OPTIONS.scale);
+}
+
+function advance(frames) {
+  networkGroup.rotation.y += 0.0008 * OPTIONS.speed * frames;
+  networkGroup.rotation.x += 0.0003 * OPTIONS.speed * frames;
+  networkGroup.children.forEach((child, index) => { if (child.type === "Line") child.rotation.z += 0.0004 * OPTIONS.speed * frames * (index % 2 === 0 ? 1 : -1); });
+}
+
+let raf = 0, visible = true, last = 0;
+function frame(now) {
+  raf = 0;
+  const frames = last ? Math.min(3, (now - last) / (1000 / 60)) : 1;
+  last = now;
+  advance(frames);
+  renderer.render(scene, camera);
+  start();
+}
+function start() { if (!reduced && !raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; }
+
+document.querySelectorAll(".hues button").forEach((btn) => btn.addEventListener("click", () => {
+  document.querySelectorAll(".hues button").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+  canvas.style.filter = Number(btn.dataset.hue) ? `hue-rotate(${btn.dataset.hue}deg)` : "";
+}));
+
+new ResizeObserver(() => { resize(); renderer.render(scene, camera); }).observe(stage);
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }).observe(stage);
+document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+resize();
+advance(reduced ? 900 : 240); // settle into a composed pose before the first frame
+renderer.render(scene, camera);
+start();
+</script>
+</body>
+</html>

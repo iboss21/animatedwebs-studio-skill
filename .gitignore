@@ -1,0 +1,5 @@
+_shots/
+shots/
+node_modules/
+.DS_Store
+*.zip

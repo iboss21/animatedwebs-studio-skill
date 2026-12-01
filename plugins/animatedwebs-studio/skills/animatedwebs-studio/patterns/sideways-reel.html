@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern: sideways reel</title>
+<!-- AnimatedWebs pattern (MIT). Vertical scroll drives a horizontal reel of cards inside a pinned section. -->
+<style>
+:root{--ground:#111;--ink:#f2f2f2;--accent:#ffb347}
+*{box-sizing:border-box;margin:0}body{background:var(--ground);color:var(--ink);font:17px/1.6 system-ui,sans-serif;overflow-x:hidden}
+.reel{position:relative;height:300vh}.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+.row{display:flex;gap:3vw;padding:0 8vw;will-change:transform}
+.card{flex:none;width:min(70vw,460px);aspect-ratio:4/5;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(160deg,#2a2a2a,#191919);border:1px solid #333}
+.card b{font-size:56px;color:var(--accent);line-height:1}
+section.pad{min-height:70vh;display:grid;place-items:center}
+@media (prefers-reduced-motion:reduce){.reel{height:auto}.pin{position:relative;height:auto;overflow-x:auto}.row{transform:none!important}}
+</style></head><body>
+<section class="pad"><h1>Work</h1></section>
+<section class="reel" id="reel"><div class="pin"><div class="row" id="row">
+  <article class="card"><b>01</b><h2>Brand system</h2></article><article class="card"><b>02</b><h2>Product launch</h2></article>
+  <article class="card"><b>03</b><h2>Retail film</h2></article><article class="card"><b>04</b><h2>Annual report</h2></article><article class="card"><b>05</b><h2>Ticketing app</h2></article>
+</div></div></section>
+<section class="pad"><h2>Next section</h2></section>
+<script>
+const reel = document.getElementById('reel'), row = document.getElementById('row');
+function render() { const r = reel.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  row.style.transform = `translateX(${-p * Math.max(0, row.scrollWidth - innerWidth)}px)`; }
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', () => requestAnimationFrame(render), { passive: true }); addEventListener('resize', render); render(); }
+</script></body></html>

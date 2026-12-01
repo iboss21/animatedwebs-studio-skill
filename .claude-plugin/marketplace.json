@@ -1,0 +1,16 @@
+{
+  "name": "animatedwebs-studio",
+  "owner": { "name": "AnimatedWebs", "url": "https://animatedwebs.com" },
+  "metadata": { "description": "Free AnimatedWebs Studio skill for Claude: websites that move, from the real source of AnimatedWebs templates.", "version": "1.0.0" },
+  "plugins": [
+    {
+      "name": "studio",
+      "source": "./plugins/animatedwebs-studio",
+      "description": "Build animated websites from 12 free AnimatedWebs templates and 8 scroll and WebGL patterns, then check every scroll checkpoint on a desktop and a phone. Connects to the full 1,800+ template library through the AnimatedWebs MCP when available.",
+      "version": "1.0.0",
+      "homepage": "https://animatedwebs.com",
+      "category": "design",
+      "keywords": ["website", "landing page", "animation", "webgl", "three.js", "scroll", "parallax", "templates"]
+    }
+  ]
+}

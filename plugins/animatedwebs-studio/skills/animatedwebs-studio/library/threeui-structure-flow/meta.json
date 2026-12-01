@@ -1,0 +1,19 @@
+{
+ "slug": "threeui-structure-flow",
+ "title": "Structure Flow",
+ "tagline": "15,000 points settle into a slow-turning dome, masked into a clean horizon",
+ "category": "Agency",
+ "tags": [
+  "particles",
+  "dome",
+  "three.js",
+  "minimal",
+  "dark"
+ ],
+ "stack": [
+  "Three.js",
+  "WebGL",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-structure-flow"
+}

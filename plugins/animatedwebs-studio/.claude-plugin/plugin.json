@@ -1,0 +1,10 @@
+{
+  "name": "studio",
+  "version": "1.0.0",
+  "description": "Build animated websites from 12 free AnimatedWebs templates and 8 scroll and WebGL patterns, then check every scroll checkpoint on a desktop and a phone.",
+  "author": { "name": "AnimatedWebs", "url": "https://animatedwebs.com" },
+  "homepage": "https://animatedwebs.com",
+  "repository": "https://github.com/iboss21/animatedwebs-studio-skill",
+  "license": "MIT (skill) and AnimatedWebs Template License (library)",
+  "keywords": ["website", "landing page", "animation", "webgl", "three.js", "scroll"]
+}

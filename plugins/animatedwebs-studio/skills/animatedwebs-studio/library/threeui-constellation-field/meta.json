@@ -1,0 +1,19 @@
+{
+ "slug": "threeui-constellation-field",
+ "title": "Constellation Field",
+ "tagline": "85 drifting nodes link into a living pattern the moment they're close enough",
+ "category": "AI / SaaS",
+ "tags": [
+  "constellation",
+  "particles",
+  "network",
+  "canvas",
+  "gold",
+  "dark"
+ ],
+ "stack": [
+  "Canvas",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-constellation-field"
+}

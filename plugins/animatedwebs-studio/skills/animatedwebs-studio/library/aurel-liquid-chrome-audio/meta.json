@@ -1,0 +1,23 @@
+{
+ "slug": "aurel-liquid-chrome-audio",
+ "title": "Liquid Chrome Audio",
+ "tagline": "Raymarched mercury blobs merge, split and chase your cursor above a luxury headphone launch",
+ "category": "Fashion & Luxury",
+ "tags": [
+  "liquid-chrome",
+  "raymarching",
+  "metaballs",
+  "luxury",
+  "dark",
+  "audio",
+  "webgl2"
+ ],
+ "stack": [
+  "Next.js",
+  "WebGL2",
+  "GLSL",
+  "GSAP",
+  "Tailwind"
+ ],
+ "demo": "https://animatedwebs.com/templates/aurel-liquid-chrome-audio"
+}

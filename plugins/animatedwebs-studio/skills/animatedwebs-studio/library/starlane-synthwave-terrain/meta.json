@@ -1,0 +1,21 @@
+{
+ "slug": "starlane-synthwave-terrain",
+ "title": "Synthwave Terrain Racer",
+ "tagline": "An endless neon wireframe landscape rushes toward a striped sunset for a retro racing game",
+ "category": "Gaming & Entertainment",
+ "tags": [
+  "gaming",
+  "synthwave",
+  "terrain",
+  "retro",
+  "neon",
+  "wireframe"
+ ],
+ "stack": [
+  "Vite",
+  "Three.js",
+  "GSAP",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/starlane-synthwave-terrain"
+}

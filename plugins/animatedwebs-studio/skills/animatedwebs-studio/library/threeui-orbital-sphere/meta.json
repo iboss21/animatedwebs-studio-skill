@@ -1,0 +1,19 @@
+{
+ "slug": "threeui-orbital-sphere",
+ "title": "Orbital Sphere",
+ "tagline": "15,000 Fibonacci-sphere points, sculpted by trigonometric noise, circled by six orbits",
+ "category": "AI / SaaS",
+ "tags": [
+  "particles",
+  "sphere",
+  "orbits",
+  "three.js",
+  "network"
+ ],
+ "stack": [
+  "Three.js",
+  "WebGL",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-orbital-sphere"
+}

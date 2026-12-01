@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pattern: layered parallax</title>
+<!-- AnimatedWebs pattern (MIT). Six SVG ridge layers move at different speeds as you scroll; they part to reveal the sky. -->
+<style>
+:root{--ground:#10142a;--ink:#f4f1ea}
+*{box-sizing:border-box;margin:0}body{background:var(--ground);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+.scene{position:relative;height:250vh}
+.sky{position:sticky;top:0;height:100vh;overflow:hidden;background:linear-gradient(#0b1030,#3b2f63 55%,#e07a5f)}
+.layer{position:absolute;left:-5%;width:110%;bottom:0;will-change:transform}
+.title{position:absolute;top:28%;width:100%;text-align:center;font:700 clamp(40px,8vw,104px)/1 system-ui;letter-spacing:-.04em}
+.after{min-height:80vh;padding:12vh max(16px,8vw);background:#141018}
+@media (prefers-reduced-motion:reduce){.layer{transform:none!important}}
+</style></head><body>
+<section class="scene" id="scene"><div class="sky">
+  <h1 class="title" id="title">Into the valley</h1>
+</div></section>
+<section class="after"><h2>Below the fold</h2><p>Replace the ridges with your own layered artwork: the speeds array does the work.</p></section>
+<script>
+const sky = document.querySelector('.sky'), scene = document.getElementById('scene'), title = document.getElementById('title');
+const colors = ['#2b2350', '#3a2c5a', '#4b3460', '#5e3b62', '#6e3f5c', '#1a1426'], speeds = [0.1, 0.22, 0.36, 0.52, 0.7, 0.95];
+const layers = colors.map((c, i) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 1000 300'); s.setAttribute('preserveAspectRatio', 'none'); s.classList.add('layer'); s.style.height = 26 + i * 9 + 'vh';
+  let d = 'M0 300 L0 ' + (140 + i * 10); for (let x = 0; x <= 1000; x += 50) d += ` L${x} ${110 + i * 14 + Math.sin(x / (90 + i * 25) + i) * (40 - i * 4)}`; d += ' L1000 300Z';
+  s.innerHTML = `<path d="${d}" fill="${c}"/>`; sky.append(s); return s; });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function render() { const r = scene.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  layers.forEach((l, i) => { l.style.transform = `translateY(${p * speeds[i] * 60}vh)`; }); title.style.transform = `translateY(${-p * 30}vh)`; title.style.opacity = 1 - p * 1.4; }
+if (!reduce) { addEventListener('scroll', () => requestAnimationFrame(render), { passive: true }); render(); }
+</script></body></html>

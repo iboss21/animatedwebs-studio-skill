@@ -1,0 +1,21 @@
+{
+ "slug": "threeui-energy-orb",
+ "title": "Energy Orb",
+ "tagline": "A living sphere of fbm smoke with a fresnel rim, soft halo and drifting starfield",
+ "category": "AI / SaaS",
+ "tags": [
+  "orb",
+  "shader",
+  "fbm",
+  "voice",
+  "glow",
+  "dark"
+ ],
+ "stack": [
+  "WebGL",
+  "Canvas",
+  "React",
+  "Tailwind"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-energy-orb"
+}

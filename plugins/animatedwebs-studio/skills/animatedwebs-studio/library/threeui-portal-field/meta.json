@@ -1,0 +1,19 @@
+{
+ "slug": "threeui-portal-field",
+ "title": "Portal Field",
+ "tagline": "Two warped ring SDFs glow into a private gate between systems",
+ "category": "Web3",
+ "tags": [
+  "portal",
+  "gate",
+  "sdf",
+  "shader",
+  "network"
+ ],
+ "stack": [
+  "Three.js",
+  "WebGL",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-portal-field"
+}

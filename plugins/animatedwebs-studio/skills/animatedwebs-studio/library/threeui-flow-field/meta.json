@@ -1,0 +1,18 @@
+{
+ "slug": "threeui-flow-field",
+ "title": "Flow Field",
+ "tagline": "2,500 particles steered by 3D simplex noise leave long warm ribbons",
+ "category": "Fashion & Luxury",
+ "tags": [
+  "flow-field",
+  "particles",
+  "simplex-noise",
+  "canvas",
+  "amber"
+ ],
+ "stack": [
+  "Canvas",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-flow-field"
+}

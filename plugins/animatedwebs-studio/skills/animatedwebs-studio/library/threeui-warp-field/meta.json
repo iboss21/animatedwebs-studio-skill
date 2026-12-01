@@ -1,0 +1,20 @@
+{
+ "slug": "threeui-warp-field",
+ "title": "Warp Field",
+ "tagline": "A three.js corridor of up to 1,200 additive streaks, streaming toward you at light speed",
+ "category": "AI / SaaS",
+ "tags": [
+  "corridor",
+  "hyperspace",
+  "three.js",
+  "particles",
+  "dark"
+ ],
+ "stack": [
+  "Three.js",
+  "WebGL",
+  "Canvas",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-warp-field"
+}

@@ -1,0 +1,20 @@
+{
+ "slug": "keyline-command-palette-home",
+ "title": "Command Palette Productivity",
+ "tagline": "A live Cmd+K palette types its own queries and filters results right in the hero",
+ "category": "AI / SaaS",
+ "tags": [
+  "command palette",
+  "productivity",
+  "light",
+  "keyboard",
+  "css",
+  "product ui"
+ ],
+ "stack": [
+  "Next.js",
+  "Tailwind",
+  "Framer Motion"
+ ],
+ "demo": "https://animatedwebs.com/templates/keyline-command-palette-home"
+}

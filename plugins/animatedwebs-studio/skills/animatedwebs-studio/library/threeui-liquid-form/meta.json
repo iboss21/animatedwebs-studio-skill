@@ -1,0 +1,18 @@
+{
+ "slug": "threeui-liquid-form",
+ "title": "Liquid Form",
+ "tagline": "A raymarched chrome body reshaped every frame by three octaves of simplex noise",
+ "category": "3D / WebGL",
+ "tags": [
+  "raymarching",
+  "sdf",
+  "metal",
+  "simplex-noise",
+  "3d"
+ ],
+ "stack": [
+  "WebGL",
+  "CSS"
+ ],
+ "demo": "https://animatedwebs.com/templates/threeui-liquid-form"
+}
