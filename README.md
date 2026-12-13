@@ -53,14 +53,14 @@ npm i -D playwright && npx playwright install chromium
 
 ## The full library
 
-The free shelf is 12 of more than 1,800 AnimatedWebs templates: cinematic scroll films, 3D and WebGL scenes, AI agent consoles, sections, backgrounds and components, each with a live demo. Connect the AnimatedWebs MCP and the skill searches all of them:
+The free shelf is 12 of more than 1,800 AnimatedWebs templates: cinematic scroll films, 3D and WebGL scenes, AI agent consoles, sections, backgrounds and components. 365 of them are free and 711 have a live demo you can play. Connect the AnimatedWebs MCP and the skill searches all of them:
 
 ```
 /plugin marketplace add iboss21/animatedwebs-claude
 /plugin install animatedwebs@animatedwebs
 ```
 
-Browse them at [animatedwebs.com/templates](https://animatedwebs.com/templates). Free templates work on any account; Pro and Lifetime unlock the rest.
+Browse them at [animatedwebs.com/templates](https://animatedwebs.com/templates?utm_source=github&utm_medium=readme&utm_campaign=studio-skill). Free templates work on any account; Pro and Lifetime unlock the rest.
 
 ## Licence
 
