@@ -4,7 +4,7 @@
 
 ![The free shelf: 12 AnimatedWebs templates](assets/shelf.png)
 
-A free Claude skill for websites that move: WebGL heroes, particle spheres, shader backgrounds, pinned scroll stages, self-drawing paths, layered parallax and type that arrives.
+A free Claude skill from [Animated Webs](https://animatedwebs.com) (AnimatedWebs) for websites that move: WebGL heroes, particle spheres, shader backgrounds, pinned scroll stages, self-drawing paths, layered parallax and type that arrives.
 
 Ask Claude for a landing page and you usually get a document: sections stacked, things fading in. The pages people share have one moment the page performs. This skill builds those, starting from the complete source of real AnimatedWebs templates, then checks the whole scroll on a desktop and a phone before it hands anything over.
 
