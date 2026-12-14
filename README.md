@@ -1,5 +1,7 @@
 # AnimatedWebs Studio skill
 
+> AI agent asked to set this up? Follow [SETUP.md](SETUP.md).
+
 ![The free shelf: 12 AnimatedWebs templates](assets/shelf.png)
 
 A free Claude skill for websites that move: WebGL heroes, particle spheres, shader backgrounds, pinned scroll stages, self-drawing paths, layered parallax and type that arrives.
@@ -26,6 +28,14 @@ It can also write a prompt instead of code: the full source with your brand alre
 - **`handoff.md`**: full-source prompts for other AI builders.
 
 ## Install
+
+**Any AI agent (Claude Code, Codex, Cursor, Gemini CLI, Copilot): just tell it**
+
+```
+setup https://github.com/iboss21/animatedwebs-studio-skill
+```
+
+It reads [SETUP.md](SETUP.md), installs the skill the right way for itself and tells you when it is ready. No account, no key.
 
 **Claude Code, as a plugin**
 
