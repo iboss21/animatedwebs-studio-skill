@@ -6,7 +6,7 @@ The skill is one folder: `plugins/animatedwebs-studio/skills/animatedwebs-studio
 
 ## 1. Get the files
 
-If this repository is not already on disk:
+Claude Code with the `claude` command needs no download: go straight to step 2. Everyone else, if this repository is not already on disk:
 
 ```
 git clone --depth 1 https://github.com/iboss21/animatedwebs-studio-skill.git
@@ -22,6 +22,8 @@ No git? Download https://github.com/iboss21/animatedwebs-studio-skill/archive/re
 claude plugin marketplace add iboss21/animatedwebs-studio-skill
 claude plugin install studio@animatedwebs-studio
 ```
+
+If the marketplace step fails on a GitHub SSH error, add it over HTTPS instead: `claude plugin marketplace add https://github.com/iboss21/animatedwebs-studio-skill.git`.
 
 If the `claude` command is not on the PATH, copy the skill folder instead:
 
